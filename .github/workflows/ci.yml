@@ -1,0 +1,28 @@
+name: Notion2Obsidian CI
+
+on:
+  push:
+    branches: [master]
+    paths-ignore:
+      - "README.md"
+  pull_request:
+    branches: [master]
+
+concurrency:
+  group: notion2obsidian-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Notion2Obsidian unit tests
+        run: node --test tests/migrator.test.mjs
