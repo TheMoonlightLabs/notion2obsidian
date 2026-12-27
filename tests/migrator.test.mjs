@@ -21,6 +21,18 @@ test("rewriteNotionLinks converts internal Notion .md links to Obsidian wikilink
   assert.match(out, /\[Obsidian\]\(https:\/\/obsidian\.md\)/);
 });
 
+test("rewriteNotionLinks strips 32-hex UUIDs from local image embeds while preserving remote image URLs", () => {
+  const input = [
+    "Local: ![Diagram](assets/arch%200123456789abcdef0123456789abcdef.png)",
+    "Remote: ![Logo](https://obsidian.md/images/logo.png)",
+  ].join("\n");
+  const out = rewriteNotionLinks(input);
+  assert.equal(
+    out,
+    "Local: ![Diagram](assets/arch.png)\nRemote: ![Logo](https://obsidian.md/images/logo.png)"
+  );
+});
+
 test("csvToObsidianNotes converts Notion database CSV with quoted commas into YAML frontmatter notes", () => {
   const csv = `Name,Status,Tags\n"Launch, v1",In Progress,"saas, launch"\n"Bug Fix 0123456789abcdef0123456789abcdef",Done,ops`;
   const notes = csvToObsidianNotes(csv);
