@@ -1,0 +1,12 @@
+{
+  "name": "notion2obsidian",
+  "version": "0.1.1",
+  "description": "Zero-upload Notion export to Obsidian vault migrator",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/migrator.test.mjs"
+  },
+  "keywords": ["notion", "obsidian", "migration", "markdown", "vault"],
+  "author": "TheMoonlightLabs",
+  "license": "MIT"
+}

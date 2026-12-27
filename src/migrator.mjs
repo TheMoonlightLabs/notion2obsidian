@@ -7,7 +7,7 @@ export function stripNotionUuid(pathOrName) {
 }
 
 export function rewriteNotionLinks(markdown) {
-  return String(markdown || "").replace(/\[([^\]]+)\]\(([^)]+)\)/g, (full, label, rawTarget) => {
+  let text = String(markdown || "").replace(/\[([^\]]+)\]\(([^)]+)\)/g, (full, label, rawTarget) => {
     const target = rawTarget.trim();
     if (/^(https?:|mailto:|#)/i.test(target)) return full;
     if (!/\.md($|#)/i.test(target)) return full;
@@ -29,6 +29,22 @@ export function rewriteNotionLinks(markdown) {
     }
     return `[[${cleanName}${anchor}|${cleanLabel}]]`;
   });
+
+  // Clean Notion UUIDs from local image embeds: ![alt](path/name UUID.ext)
+  text = text.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (full, alt, rawTarget) => {
+    const target = rawTarget.trim();
+    if (/^(https?:|data:)/i.test(target)) return full;
+    let decoded = target;
+    try {
+      decoded = decodeURIComponent(target);
+    } catch {
+      decoded = target;
+    }
+    const cleanTarget = stripNotionUuid(decoded);
+    return `![${alt}](${cleanTarget})`;
+  });
+
+  return text;
 }
 
 export function parseCsvRows(csvText) {
