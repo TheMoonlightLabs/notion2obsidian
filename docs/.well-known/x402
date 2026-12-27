@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "service": "Notion2Obsidian",
+  "artifact_id": "art-47",
+  "pricing_model": "freemium",
+  "free_tier": {
+    "web_ui": "https://themoonlightlabs.github.io/notion2obsidian/ (unlimited 100% client-side Markdown UUID stripping, [[wikilink]] repair & CSV->YAML conversion)"
+  },
+  "paid_tiers": [
+    {
+      "tier": "Bulk Vault ZIP & Dataview Pro",
+      "protocol": "x402",
+      "network": "base",
+      "asset": "USDC",
+      "price_usd": "0.003",
+      "unit": "vault_batch",
+      "description": "Batch multi-folder Notion ZIP -> Obsidian Vault migration with automated image-embed rewriting and Dataview schema generation"
+    },
+    {
+      "provider": "stripe",
+      "tier": "Pro Migrator",
+      "price_usd_monthly": 9,
+      "quota": "Unlimited bulk vault migrations & priority schema templates"
+    }
+  ]
+}
